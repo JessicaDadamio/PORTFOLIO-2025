@@ -1,0 +1,903 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  height: 100%;
+  background: #000; /* pour le lockscreen */
+  color: #fff;
+}
+
+/* ÉCRAN QUI S'ALLUME */
+.wake-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 1;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  z-index: 999;
+  pointer-events: auto;
+  transition: opacity 1s ease, backdrop-filter 1.2s ease;
+}
+.wake-overlay.awake {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  pointer-events: none;
+}
+
+/* BODY STATES */
+body.locked {
+  overflow: hidden;
+  background: #000;
+}
+body.unlocked {
+  overflow: auto;
+  background: #f5f5f7;
+}
+
+/* LOCKSCREEN */
+.lockscreen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  text-align: center;
+  transition: opacity 0.5s ease;
+  z-index: 20;
+}
+body.unlocked .lockscreen {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lock-time {
+  font-size: 6rem;
+  font-weight: 300;
+}
+.lock-date {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.name-widget {
+  padding: 10px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.name-role {
+  opacity: 0.75;
+}
+
+/* SWIPE BAR */
+.swipe-container {
+  width: 90%;
+  max-width: 820px;
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.swipe-track {
+  width: 100%;
+  height: 64px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* permet au scroll vertical de marcher sur mobile */
+  touch-action: pan-y;
+}
+
+/* SHIMMER */
+.swipe-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.35;
+  filter: blur(18px);
+  animation: shimmer 3.3s linear infinite;
+}
+@keyframes shimmer {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 120%;
+  }
+}
+
+/* HANDLE */
+.swipe-handle {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none; /* important pour le drag sur iPhone */
+  z-index: 10;
+}
+.swipe-label {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+
+/* --------------------------------------- */
+/* NAVBAR GLASS – haut                     */
+/* --------------------------------------- */
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  padding: 0 28px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* gauche — vide — droite */
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+
+  color: #000;
+  z-index: 100;
+
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+body.unlocked .top-nav {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Logo à gauche */
+.nav-left {
+  justify-self: flex-start;
+}
+.logo-pill {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+.logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+/* Liens nav à droite */
+.nav-right {
+  justify-self: flex-end;
+  display: flex;
+  gap: 10px;
+}
+.nav-link {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.15); 
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-link:hover {
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+}
+
+/* --------------------------------------- */
+/* PAGE LIGHT / INTRO                      */
+/* --------------------------------------- */
+
+.site {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: #f5f5f7;
+  min-height: 100vh;
+  padding-top: 120px; /* espace pour la nav */
+  padding-bottom: 80px;
+}
+body.unlocked .site {
+  opacity: 1;
+}
+
+.light-intro {
+  text-align: center;
+  margin-bottom: 80px;
+  color: #000;
+}
+.light-title {
+  font-size: 3.2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.light-subtitle {
+  opacity: 0.6;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+
+/* --------------------------------------- */
+/* PROJECT GRID – CONTAINER LARGE          */
+/* --------------------------------------- */
+
+.projects-grid {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.project-image-wrapper {
+  overflow: hidden;
+}
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 40px;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.project-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  opacity: 0.6;
+}
+.project-title-card {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.project-desc {
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+/* BADGE "EN COURS" */
+.wip-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #ff3b30;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  animation: blink 1.4s infinite ease-in-out;
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.project-card.wip {
+  opacity: 0.96;
+}
+.project-card.wip:hover {
+  opacity: 1;
+}
+
+/* --------------------------------------- */
+/* PROJECT DETAIL                          */
+/* --------------------------------------- */
+
+.project-detail {
+  max-width: 1380px;
+  margin: 40px auto 0 auto;
+  padding: 0 60px;
+  display: none;
+}
+.project-detail.active {
+  display: block;
+}
+
+.detail-back {
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background: #f5f5f7;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #000;
+}
+
+.project-detail-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 30px;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+}
+
+/* MEDIA */
+.project-detail-media {
+  position: relative;
+  background: #000;
+}
+.project-detail-image {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.detail-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-arrow-left {
+  left: 12px;
+}
+.detail-arrow-right {
+  right: 12px;
+}
+.detail-count {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.detail-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* TEXTE DETAIL */
+.project-detail-text {
+  padding: 30px 26px;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+.detail-tag {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  opacity: 0.7;
+}
+.detail-title {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.detail-desc {
+  font-size: 0.96rem;
+  opacity: 0.76;
+  line-height: 1.5;
+}
+
+/* --------------------------------------- */
+/* ABOUT                                   */
+/* --------------------------------------- */
+
+.about-section {
+  max-width: 1020px;
+  margin: 120px auto;
+  padding: 0 60px;
+  color: #000;
+  display: none;
+}
+.about-section.active {
+  display: block;
+}
+.about-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+.about-section p {
+  opacity: 0.76;
+  line-height: 1.5;
+text-align: justify;
+text-justify: inter-word
+}
+
+/* --------------------------------------- */
+/* NAVBAR FLOTTANTE GLASS LOCKSCREEN       */
+/* --------------------------------------- */
+
+.floating-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+body.show-floating-nav .floating-nav {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+body.locked .floating-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle at top,
+      rgba(255, 255, 255, 0.16),
+      rgba(0, 0, 0, 0.75));
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  color: #f9f9f9;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.floating-nav-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+.floating-lock-svg {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+
+.floating-nav-label {
+  white-space: nowrap;
+}
+
+/* --------------------------------------- */
+/* RESPONSIVE                              */
+/* --------------------------------------- */
+
+@media (max-width: 900px) {
+  .lock-time {
+    font-size: 4.4rem;
+  }
+
+  .top-nav {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .logo-pill {
+    padding: 3px 10px;
+  }
+  .logo-img {
+    height: 20px;
+  }
+
+  .nav-link {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .site {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .projects-grid,
+  .project-detail,
+  .about-section {
+    padding: 0 20px;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .light-title {
+    font-size: 2.4rem;
+  }
+
+  .floating-nav {
+    bottom: 20px;
+  }
+
+  .floating-nav-btn {
+    padding: 9px 18px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Desktop : souris OK sur le swipe */
+@media (min-width: 901px) {
+  .swipe-track,
+  .swipe-handle {
+    touch-action: auto;
+    cursor: grab;
+  }
+}
+
+
+
+/* ========================= */
+/*  ABOUT — DARK VERSION     */
+/* ========================= */
+
+.about-section.about-dark {
+  background: #000;
+  color: #fff;
+  padding: 120px 40px;
+  border-radius: 30px;
+  max-width: 1100px;
+  margin: 160px auto;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Avatar GIF */
+.about-avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.about-avatar {
+  width: 500px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Texte */
+.about-text {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.about-text p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+/* ========================= */
+/*        MOBILE             */
+/* ========================= */
+
+@media (max-width: 900px) {
+  .about-section.about-dark {
+    padding: 80px 20px;
+    margin: 120px auto;
+  }
+
+  .about-avatar {
+    width: 300px;
+  }
+
+  .about-text h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+  }
+}
+
+
+
+/* ========================= */
+/*   ANIMATIONS CSS PREMIUM  */
+/* ========================= */
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes breathe {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+
+/* ========================= */
+/*   MOBILE RESPONSIVE       */
+/* ========================= */
+
+@media (max-width: 900px) {
+  .about-avatar {
+    width: 300px; /* avatar large mais adapté mobile */
+  }
+
+  .about-section {
+    margin: 100px auto;
+  }
+
+  .about-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+  }
+}
+
+
+/* ===================== */
+/*      MOBILE FIRST     */
+/* ===================== */
+
+@media (max-width: 900px) {
+
+  /* ---- GENERAL ---- */
+  body {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---- NAVBAR ---- */
+  .top-nav {
+    height: 60px;
+    padding: 0 14px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .nav-link {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- LOGO ---- */
+  .logo-img {
+    height: 28px !important; /* plus visible */
+    width: auto;
+  }
+
+  /* ---- ABOUT SECTION ---- */
+  .about-section {
+    padding: 0 16px;
+    margin-top: 80px;
+    text-align: center;
+  }
+
+  .about-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .about-section p {
+    text-align: justify;
+    text-justify: inter-word;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-top: 14px;
+  }
+
+  /* ---- MEMOJI ---- */
+  .about-memoji {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .about-memoji img {
+    max-width: 340px;
+    width: 80%;
+    height: auto;
+    image-rendering: auto;
+  }
+
+  /* ---- BUTTON TURN OFF ---- */
+  .turnoff-btn {
+    margin-top: 26px;
+    padding: 10px 22px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    width: auto;
+    max-width: 80%;
+  }
+
+  /* ---- PROJECTS GRID ---- */
+  .projects-grid {
+    padding: 0 16px;
+    gap: 40px;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-info {
+    padding: 28px;
+  }
+
+  /* ---- PROJECT DETAIL ---- */
+  .project-detail {
+    padding: 0 16px;
+  }
+
+  .project-detail-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .project-detail-image {
+    max-height: 350px;
+    object-fit: cover;
+  }
+
+  .detail-desc {
+    font-size: 0.9rem;
+  }
+
+  /* ---- SWIPE UNLOCK FIX ---- */
+  .swipe-track {
+    touch-action: pan-y !important;
+  }
+
+  .swipe-handle {
+    touch-action: none !important;
+  }
+}
+
+/* ---- AJUSTEMENTS ABOUT ---- */
+@media (max-width: 900px) {
+
+  .about-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-radius: 24px !important;
+  }
+
+  .about-memoji img {
+    max-width: 260px;
+  }
+
+  .about-section p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .about-section h2 {
+    font-size: 1.2rem;
+  }
+}

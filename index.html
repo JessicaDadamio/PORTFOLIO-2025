@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jessica D'adamio – Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="locked">
+
+  <!-- ÉCRAN QUI S’ALLUME AVANT LE LOCKSCREEN -->
+  <div class="wake-overlay"></div>
+
+  <!-- LOCKSCREEN -->
+  <section class="lockscreen">
+    <div class="lock-time" id="lock-time">12:11</div>
+    <div class="lock-date" id="lock-date">Thursday 20 November</div>
+
+    <div class="name-widget">
+      <p class="name-title">Jessica D’adamio</p>
+      <p class="name-role">UI/UX Designer</p>
+    </div>
+
+    <div class="swipe-container">
+      <div class="swipe-track">
+        <!-- HANDLE AVEC FLÈCHE -->
+        <div class="swipe-handle">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7 4 L13 10 L7 16"
+              stroke="#7c7c7c" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="swipe-label">Swipe to unlock Jessica’s portfolio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVBAR GLASS -->
+  <header class="top-nav">
+    <!-- Logo à gauche -->
+    <div class="nav-left">
+      <div class="logo-pill">
+        <img src="logo1.svg" alt="Jessica Dadamio Logo" class="logo-img">
+      </div>
+    </div>
+
+    <!-- (on n’a plus de lock au centre) -->
+    <div></div>
+
+    <!-- Liens à droite -->
+    <nav class="nav-right">
+      <button type="button" class="nav-link nav-projects-btn">My Projects</button>
+      <button type="button" class="nav-link nav-about-btn">About</button>
+      <a href="mailto:contact.jessicadadamio@gmail.com" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PAGE LIGHT APRÈS UNLOCK -->
+  <main class="site">
+
+    <!-- Intro -->
+    <section class="light-intro">
+      <h1 class="light-title">Selected projects.</h1>
+      <p class="light-subtitle"></p>
+    </section>
+
+    <!-- GRID PROJETS -->
+    <section class="projects-grid" id="projectsGrid">
+
+      <!-- EXISTANT 1 -->
+      <article class="project-card" data-project="uddan">
+        <div class="project-image-wrapper">
+          <img src="image_1_uddan.jpg" class="project-image" alt="UDDAN Website Redesign cover"/>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Internship · Web & Mobile</p>
+          <h2 class="project-title-card">UDDAN Website Redesign</h2>
+          <p class="project-desc">A complete adaptive redesign of UDDAN’S website.</p>
+        </div>
+      </article>
+
+      <!-- EXISTANT 2 -->
+      <article class="project-card" data-project="ans">
+        <div class="project-image-wrapper">
+          <img src="iphone_ans.jpg" class="project-image" alt="Ans Appointment App cover"/>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">School Project · App</p>
+          <h2 class="project-title-card">Ans Appointment App</h2>
+          <p class="project-desc">A calm booking flow for citizens.</p>
+        </div>
+      </article>
+
+      <!-- EXISTANT 3 -->
+      <article class="project-card" data-project="snack">
+        <div class="project-image-wrapper">
+          <img src="borne.jpg" class="project-image" alt="Snack Ordering Kiosk cover"/>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Group Project · Kiosk UI</p>
+          <h2 class="project-title-card">Snack Ordering Kiosk</h2>
+          <p class="project-desc">A fast self-service interface in Brussels.</p>
+        </div>
+      </article>
+
+      <!-- EXISTANT 4 -->
+      <article class="project-card" data-project="brochure">
+        <div class="project-image-wrapper">
+          <img src="tms.png" class="project-image" alt="Brochure Design cover"/>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Graphic Design</p>
+          <h2 class="project-title-card">TMS Brochure Design</h2>
+          <p class="project-desc">A clean and modern brochure layout.</p>
+        </div>
+      </article>
+
+      <!-- NOUVEAU 5 – KINEPOLIS (EN COURS) -->
+      <article class="project-card wip" data-project="kinepolis">
+        <div class="project-image-wrapper">
+          <img src="kine.jpg" class="project-image" alt="Kinepolis App WIP"/>
+        </div>
+        <div class="project-info">
+          <div class="wip-badge">EN COURS</div>
+          <p class="project-tag">School Exam · Mobile App</p>
+          <h2 class="project-title-card">Kinepolis App Redesign</h2>
+          <p class="project-desc"></p>
+        </div>
+      </article>
+
+      <!-- NOUVEAU 6 – A314 LAB (EN COURS) -->
+      <article class="project-card wip" data-project="a314">
+        <div class="project-image-wrapper">
+          <img src="A314.jpg" class="project-image" alt="A314 Lab Website WIP"/>
+        </div>
+        <div class="project-info">
+          <div class="wip-badge">EN COURS</div>
+          <p class="project-tag">Client Work · Website</p>
+          <h2 class="project-title-card">A314 Lab Website</h2>
+          <p class="project-desc"></p>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- DÉTAIL PROJET AVEC SLIDER -->
+    <section class="project-detail" id="projectDetail">
+
+      <button id="detailBack" class="detail-back">← Back to all projects</button>
+
+      <div class="project-detail-inner">
+
+        <div class="project-detail-media">
+          <button id="arrowLeft" class="detail-arrow detail-arrow-left">‹</button>
+          <img id="detailImage" class="project-detail-image" alt="Project detail" />
+          <button id="arrowRight" class="detail-arrow detail-arrow-right">›</button>
+          <div id="detailCount" class="detail-count"></div>
+          <div class="detail-hint">Click or tap to view more →</div>
+        </div>
+
+        <div class="project-detail-text">
+          <p id="detailTag" class="detail-tag"></p>
+          <h2 id="detailTitle" class="detail-title"></h2>
+          <p id="detailDesc" class="detail-desc"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about" class="about-section about-dark">
+  <div class="about-avatar-wrapper">
+    <img src="gif.gif" alt="Jessica Memoji" class="about-avatar">
+  </div>
+
+  <div class="about-text">
+    <h2>About</h2>
+    <p>
+      Hello, I'm Jessica D'adamio a 28 years old UI/UX designer based between Liège and Brussels. I hold a Master's degree in Graphic Design from the Beaux-Arts de Liège. I started my carreer in visual design, but after a few years I wanted to do more than making things "look nice", I wanted to actually build experiences. That's why I got into UX design. When I'm not designing, I'm probably listening to music or stressing over a football match...Or arguing with my cat, who's convinced he runs the world.
+    </p>
+  </div>
+</section>
+
+  </main>
+
+  <!-- NAVBAR FLOTTANTE GLASS POUR LE LOCKSCREEN -->
+  <div class="floating-nav">
+    <button
+      type="button"
+      class="floating-nav-btn nav-lock-icon"
+      aria-label="Back to lockscreen"
+    >
+      <svg viewBox="0 0 24 24" class="floating-lock-svg">
+        <path d="M8 10V8a4 4 0 0 1 8 0v2"
+          fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="6.5" y="10" width="11" height="9" rx="2.5"
+          fill="none" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="12" cy="14" r="1.3" fill="currentColor" />
+      </svg>
+      <span class="floating-nav-label">Turn Off</span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
